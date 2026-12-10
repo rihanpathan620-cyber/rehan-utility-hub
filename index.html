@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehan Smart Utility Hub - All-in-One Daily Tools</title>
+  <meta name="description" content="Rehan Smart Utility Hub by Rehan Khan - Free online Calculator, Quick Notes, To-Do List, Age Calculator, QR Code Generator and Web Search.">
+  <meta name="keywords" content="Rehan, Rehan Khan, Rehan Smart Utility Hub, Rehan Tools, Age Calculator, QR Generator">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: #f0f2f5;
+      color: #1f2937;
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      padding: 22px 15px;
+      text-align: center;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    .header h1 { font-size: 22px; margin-bottom: 4px; }
+    .header p { font-size: 13px; opacity: 0.9; }
+
+    /* Container */
+    .container {
+      max-width: 500px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    /* Grid Menu for 6 Tools */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      background: white;
+      padding: 10px;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn {
+      padding: 10px 4px;
+      border: none;
+      background: #f9fafb;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #4f46e5;
+      color: white;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Tool Cards */
+    .tool-section {
+      display: none;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .tool-section.active { display: block; }
+
+    .tool-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #111827;
+    }
+
+    /* Common Inputs & Buttons */
+    .input-box {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 15px;
+      margin-bottom: 12px;
+      resize: none;
+    }
+
+    .input-box:focus { outline: none; border-color: #4f46e5; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Calculator */
+    .calc-display {
+      width: 100%;
+      height: 58px;
+      background: #1f2937;
+      color: #10b981;
+      font-size: 26px;
+      text-align: right;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-family: monospace;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .calc-btn {
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: #1f2937;
+      cursor: pointer;
+    }
+
+    .calc-btn.operator { background: #e0e7ff; color: #4f46e5; }
+    .calc-btn.clear { background: #fee2e2; color: #ef4444; }
+    .calc-btn.equal { background: #4f46e5; color: white; grid-column: span 2; }
+
+    /* Lists (Notes & To-Do) */
+    .item-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-card {
+      background: #f9fafb;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 4px solid #4f46e5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-text { font-size: 14px; word-break: break-word; flex: 1; }
+    .done-text { text-decoration: line-through; color: #9ca3af; }
+
+    .del-btn {
+      background: #fee2e2;
+      color: #ef4444;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Search */
+    .search-box { display: flex; gap: 8px; }
+    .search-box .input-box { margin-bottom: 0; }
+    .search-btn {
+      padding: 0 18px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Age & QR Results */
+    .result-box {
+      margin-top: 15px;
+      padding: 15px;
+      background: #eef2ff;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #3730a3;
+      display: none;
+    }
+
+    .qr-img {
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 4px solid white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>⚡ Rehan Smart Utility Hub</h1>
+    <p>6 Daily Tools Ek Hi Jagah • Created by Rehan</p>
+  </div>
+
+  <div class="container">
+    <!-- 6 Tools Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('calc', this)">🧮 Calc</button>
+      <button class="tab-btn" onclick="openTab('notes', this)">📝 Notes</button>
+      <button class="tab-btn" onclick="openTab('todo', this)">✅ To-Do</button>
+      <button class="tab-btn" onclick="openTab('age', this)">🎂 Age</button>
+      <button class="tab-btn" onclick="openTab('qr', this)">📱 QR Code</button>
+      <button class="tab-btn" onclick="openTab('search', this)">🔍 Search</button>
+    </div>
+
+    <!-- 1. Calculator -->
+    <div id="calc" class="tool-section active">
+      <div class="tool-title">🧮 Smart Calculator</div>
+      <input type="text" id="calcDisplay" class="calc-display" readonly placeholder="0">
+      <div class="calc-grid">
+        <button class="calc-btn clear" onclick="clearCalc()">C</button>
+        <button class="calc-btn operator" onclick="appendCalc('/')">÷</button>
+        <button class="calc-btn operator" onclick="appendCalc('*')">×</button>
+        <button class="calc-btn operator" onclick="backspaceCalc()">⌫</button>
+        <button class="calc-btn" onclick="appendCalc('7')">7</button>
+        <button class="calc-btn" onclick="appendCalc('8')">8</button>
+        <button class="calc-btn" onclick="appendCalc('9')">9</button>
+        <button class="calc-btn operator" onclick="appendCalc('-')">−</button>
+        <button class="calc-btn" onclick="appendCalc('4')">4</button>
+        <button class="calc-btn" onclick="appendCalc('5')">5</button>
+        <button class="calc-btn" onclick="appendCalc('6')">6</button>
+        <button class="calc-btn operator" onclick="appendCalc('+')">+</button>
+        <button class="calc-btn" onclick="appendCalc('1')">1</button>
+        <button class="calc-btn" onclick="appendCalc('2')">2</button>
+        <button class="calc-btn" onclick="appendCalc('3')">3</button>
+        <button class="calc-btn" onclick="appendCalc('.')">.</button>
+        <button class="calc-btn" onclick="appendCalc('0')">0</button>
+        <button class="calc-btn" onclick="appendCalc('00')">00</button>
+        <button class="calc-btn equal" onclick="calculateResult()">=</button>
+      </div>
+    </div>
+
+    <!-- 2. Notes -->
+    <div id="notes" class="tool-section">
+      <div class="tool-title">📝 Quick Notes</div>
+      <textarea id="noteInput" class="input-box" rows="3" placeholder="Yahan apna note likhein..."></textarea>
+      <button class="primary-btn" onclick="addNote()">Save Note 💾</button>
+      <div id="notesList" class="item-list"></div>
+    </div>
+
+    <!-- 3. To-Do List -->
+    <div id="todo" class="tool-section">
+      <div class="tool-title">✅ Daily To-Do List</div>
+      <input type="text" id="todoInput" class="input-box" placeholder="Aaj kya kaam karna hai?">
+      <button class="primary-btn" onclick="addTodo()">Task Jodein ➕</button>
+      <div id="todoList" class="item-list"></div>
+    </div>
+
+    <!-- 4. Age Calculator -->
+    <div id="age" class="tool-section">
+      <div class="tool-title">🎂 Age Calculator</div>
+      <label style="display:block; margin-bottom:8px; font-size:14px; color:#4b5563;">Janmtithi (Date of Birth) chunein:</label>
+      <input type="date" id="dobInput" class="input-box">
+      <button class="primary-btn" onclick="calculateAge()">Umar Nikalein ✨</button>
+      <div id="ageResult" class="result-box"></div>
+    </div>
+
+    <!-- 5. QR Code Generator -->
+    <div id="qr" class="tool-section">
+      <div class="tool-title">📱 QR Code Generator</div>
+      <input type="text" id="qrInput" class="input-box" placeholder="Link, Number ya Text likhein...">
+      <button class="primary-btn" onclick="generateQR()">QR Code Banayein ⚡</button>
+      <div id="qrResult" class="result-box"></div>
+    </div>
+
+    <!-- 6. Quick Search -->
+    <div id="search" class="tool-section">
+      <div class="tool-title">🔍 Quick Web Search</div>
+      <div class="search-box">
+        <input type="text" id="searchQuery" class="input-box" placeholder="Google par kya khojna hai?">
+        <button class="search-btn" onclick="doSearch()">Search</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Rehan Smart Utility Hub • All Rights Reserved
+    </div>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tool-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    const display = document.getElementById('calcDisplay');
+    function appendCalc(val) { display.value += val; }
+    function clearCalc() { display.value = ''; }
+    function backspaceCalc() { display.value = display.value.slice(0, -1); }
+    function calculateResult() {
+      try { if (display.value) display.value = eval(display.value); }
+      catch (e) { display.value = 'Error'; }
+    }
+
+    let savedNotes = JSON.parse(localStorage.getItem('myUtilityNotes') || '[]');
+    function renderNotes() {
+      const list = document.getElementById('notesList');
+      list.innerHTML = '';
+      savedNotes.forEach((note, index) => {
+        list.innerHTML += `
+          <div class="list-card">
+            <span class="list-text">${note}</span>
+            <button class="del-btn" onclick="deleteNote(${index})">Delete</button>
+          </div>`;
+      });
+    }
+    function addNote() {
+      const input = document.getElementById('noteInput');
+      if (!input.value.trim()) return;
+      savedNotes.unshift(input.value.trim());
+      localStorage.setItem('myUtilityNotes', JSON.stringify(savedNotes));
+      input.value = '';
+      renderNotes();
+    }
+    function deleteNote(index) {
+      savedNotes.splice(index, 1);
+      localStorage.setItem('myUtilityNotes', JSON.stringify(savedNotes));
+      renderNotes();
+    }
+    renderNotes();
+
+    let savedTodos = JSON.parse(localStorage.getItem('myUtilityTodos') || '[]');
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      list.innerHTML = '';
+      savedTodos.forEach((item, index) => {
+        list.innerHTML += `
+          <div class="list-card">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo(${index})" style="width:18px; height:18px;">
+            <span class="list-text ${item.done ? 'done-text' : ''}">${item.text}</span>
+            <button class="del-btn" onclick="deleteTodo(${index})">Delete</button>
+          </div>`;
+      });
+    }
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      if (!input.value.trim()) return;
+      savedTodos.unshift({ text: input.value.trim(), done: false });
+      localStorage.setItem('myUtilityTodos', JSON.stringify(savedTodos));
+      input.value = '';
+      renderTodos();
+    }
+    function toggleTodo(index) {
+      savedTodos[index].done = !savedTodos[index].done;
+      localStorage.setItem('myUtilityTodos', JSON.stringify(savedTodos));
+      renderTodos();
+    }
+    function deleteTodo(index) {
+      savedTodos.splice(index, 1);
+      localStorage.setItem('myUtilityTodos', JSON.stringify(savedTodos));
+      renderTodos();
+    }
+    renderTodos();
+
+    function calculateAge() {
+      const dobVal = document.getElementById('dobInput').value;
+      const resBox = document.getElementById('ageResult');
+      if (!dobVal) return alert('Kripya janmtithi chunein!');
+      const dob = new Date(dobVal);
+      const today = new Date();
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      let days = today.getDate() - dob.getDate();
+      if (days < 0) {
+        months--;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (months < 0) { years--; months += 12; }
+      resBox.innerHTML = years < 0 ? '⚠️ Sahi tareekh chunein!' : `Sateek Umar:<br><span style="font-size:19px; color:#4f46e5;">${years} Saal, ${months} Mahine, ${days} Din</span>`;
+      resBox.style.display = 'block';
+    }
+
+    function generateQR() {
+      const text = document.getElementById('qrInput').value.trim();
+      const resBox = document.getElementById('qrResult');
+      if (!text) return alert('Kuch text ya link likhein!');
+      const url = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(text);
+      resBox.innerHTML = `<p style="margin-bottom:8px;">Aapka QR Code Taiyar Hai:</p><img src="${url}" class="qr-img" alt="QR Code">`;
+      resBox.style.display = 'block';
+    }
+
+    function doSearch() {
+      const q = document.getElementById('searchQuery').value.trim();
+      if (q) window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
+    }
+  </script>
+
+</body>
+</html>
